@@ -60,4 +60,23 @@ void main() {
 
     // print knapsack grid
     printKnapsackGrid(knapsackGrid);
+
+    IO.println("Maximum value is " + knapsackGrid[items.length][maxCapacity]);
+
+    var knapsackItems = new ArrayList<Item>();
+
+    var j = knapsackGrid[0].length - 1;
+    for (var i = knapsackGrid.length - 1; i > 0; i--) {
+        if (knapsackGrid[i][j] > knapsackGrid[i - 1][j]) {
+            knapsackItems.add(items[i - 1]);
+
+            for (var jj = 0; jj < knapsackGrid[i].length; jj++) {
+                if (knapsackGrid[i - 1][jj] == knapsackGrid[items.length][maxCapacity] - knapsackItems.stream().mapToInt(Item::profit).sum()) {
+                    j = jj;
+                    break;
+                }
+            }
+        }
+    }
+    IO.println("Knapsack items are " + knapsackItems);
 }
